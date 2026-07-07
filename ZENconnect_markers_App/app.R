@@ -133,7 +133,7 @@ server <- function(input, output) {
     df_out <- data.frame(matrix(nrow = nrow(input$InputFiles), ncol = 12))
     colnames(df_out) <- c("CSVfile", "Instrument",
                           paste0("Marker", rep(1:3, each = 2), c("_X", "_Y"), "_µm"),
-                          paste0("Diff", rep(c("1-2", "2-3"), each = 2), c("_X", "_Y"), "_mm"))
+                          paste0("Dist", rep(c("1-2", "2-3"), each = 2), c("_X", "_Y"), "_mm"))
 
     # Read uploaded CSV file(s) one by one
     for (i in seq_len(nrow(input$InputFiles))) {
@@ -177,28 +177,28 @@ server <- function(input, output) {
     ## diff1-2_X = X1 - X2
     ## diff1-2_Y = Y2 - Y1
     df_out[df_out$Instrument == "EVO 25", ] <- filter(df_out, Instrument == "EVO 25") %>%
-                                               mutate(`Diff1-2_X_mm` = (Marker1_X_µm - Marker2_X_µm) / 1000,
-                                                      `Diff1-2_Y_mm` = (Marker2_Y_µm - Marker1_Y_µm) / 1000,
-                                                      `Diff2-3_X_mm` = (Marker2_X_µm - Marker3_X_µm) / 1000,
-                                                      `Diff2-3_Y_mm` = (Marker3_Y_µm - Marker2_Y_µm) / 1000)
+                                               mutate(`Dist1-2_X_mm` = (Marker1_X_µm - Marker2_X_µm) / 1000,
+                                                      `Dist1-2_Y_mm` = (Marker2_Y_µm - Marker1_Y_µm) / 1000,
+                                                      `Dist2-3_X_mm` = (Marker2_X_µm - Marker3_X_µm) / 1000,
+                                                      `Dist2-3_Y_mm` = (Marker3_Y_µm - Marker2_Y_µm) / 1000)
 
     ## LSM
     ## diff1-2_X = X2 - X1
     ## diff1-2_Y = Y2 - Y1
     df_out[df_out$Instrument == "Axio Imager.Z2 Vario", ] <- filter(df_out, Instrument == "Axio Imager.Z2 Vario") %>%
-                                                         mutate(`Diff1-2_X_mm` = (Marker2_X_µm - Marker1_X_µm) / 1000,
-                                                                `Diff1-2_Y_mm` = (Marker2_Y_µm - Marker1_Y_µm) / 1000,
-                                                                `Diff2-3_X_mm` = (Marker3_X_µm - Marker2_X_µm) / 1000,
-                                                                `Diff2-3_Y_mm` = (Marker3_Y_µm - Marker2_Y_µm) / 1000)
+                                                         mutate(`Dist1-2_X_mm` = (Marker2_X_µm - Marker1_X_µm) / 1000,
+                                                                `Dist1-2_Y_mm` = (Marker2_Y_µm - Marker1_Y_µm) / 1000,
+                                                                `Dist2-3_X_mm` = (Marker3_X_µm - Marker2_X_µm) / 1000,
+                                                                `Dist2-3_Y_mm` = (Marker3_Y_µm - Marker2_Y_µm) / 1000)
 
     ## Smartzoom
     ## diff1-2_X = X1 - X2
     ## diff1-2_Y = Y1 - Y2
     df_out[df_out$Instrument == "Smartzoom 5", ] <- filter(df_out, Instrument == "Smartzoom 5") %>%
-                                                    mutate(`Diff1-2_X_mm` = (Marker1_X_µm - Marker2_X_µm) / 1000,
-                                                           `Diff1-2_Y_mm` = (Marker1_Y_µm - Marker2_Y_µm) / 1000,
-                                                           `Diff2-3_X_mm` = (Marker2_X_µm - Marker3_X_µm) / 1000,
-                                                           `Diff2-3_Y_mm` = (Marker2_Y_µm - Marker3_Y_µm) / 1000)
+                                                    mutate(`Dist1-2_X_mm` = (Marker1_X_µm - Marker2_X_µm) / 1000,
+                                                           `Dist1-2_Y_mm` = (Marker1_Y_µm - Marker2_Y_µm) / 1000,
+                                                           `Dist2-3_X_mm` = (Marker2_X_µm - Marker3_X_µm) / 1000,
+                                                           `Dist2-3_Y_mm` = (Marker2_Y_µm - Marker3_Y_µm) / 1000)
 
     # return metadata
     return(df_out)
