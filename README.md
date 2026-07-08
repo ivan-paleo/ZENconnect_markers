@@ -48,7 +48,7 @@
 This repository contains a [**Shiny App**](ZENconnect_markers_App/app.R) to calculate marker distances from CZI microscope images.  
 
 ## Correlative imaging
-Zeiss' Shuttle-and-Find ("S&F") module for the ZEN imaging software is a correlative interface designed to integrate images from different microscopes and/or at different stages. By calibrating so-called "sample holders", *i.e.* by saving the current stage coordinates (XY in 2D) of 3 reference markers into the image metadata, it is possible to relocate the image. The markers are usually located on the sample holder; but it is also possible to define them directly on the sample/object (but the software still refers to "sample holders"). For more info, see [Calandra et al. 2019](https://doi.org/10.1007/s12520-019-00801-y).
+Zeiss' Shuttle-and-Find ("S&F") module for the ZEN imaging software is a correlative interface designed to integrate images from different microscopes and/or at different stages. By calibrating so-called "sample holders", *i.e.* by saving the current stage coordinates (XY in 2D) of 3 reference markers into the image metadata, it is possible to relocate the image. The markers are classically located on the sample holder; but it is also possible to define them directly on the sample/object (but the software still refers to "sample holders"). For more info, see [Calandra et al. 2019](https://doi.org/10.1007/s12520-019-00801-y).
 
 In order to overlay S&F calibrated images in the [ZEN Connect module](https://www.zeiss.com/microscopy/en/products/software/zeiss-zen/zen-connect-toolkit.html), it is necessary to create a sample holder with the distances in X and Y between pairs of markers. When defining a sample holder per sample, it is necessary to calculate many differences, and this is very error-prone (typing errors, issues with units, etc.). This Shiny App will make it easier.
 
@@ -70,12 +70,12 @@ This must, at least for now, be done in ZEN Connect. Once a sample holder is def
 
 
 ## Instruments covered
-The first part of the process (Fiji macros) works with any CZI file. The second part, however, is designed only for the following Zeiss microscopes available at the [TraCEr lab](https://www.leiza.de/forschung/infrastrukturen/labore/tracer) / [IMPALA](https://www.leiza.de/forschung/infrastrukturen/labore/impala):  
+The first part of the process (Fiji macros) works with any CZI file. The second part, however, is designed only for the following Zeiss microscopes, available at the [TraCEr lab](https://www.leiza.de/forschung/infrastrukturen/labore/tracer) / [IMPALA](https://www.leiza.de/forschung/infrastrukturen/labore/impala):  
 - [EVO 25](https://www.zeiss.com/microscopy/en/products/sem-fib-sem/sem/evo.html) scanning electron microscope  
 - [Smartzoom 5](https://www.zeiss.com/metrology/en/systems/industrial-microscopy/light-and-digital-microscopes/smartzoom-5.html) digital microscope  
 - [AxioImager.Z2 Vario](https://www.zeiss.com/microscopy/en/products/light-microscopes/widefield-microscopes/axio-imager-2-for-materials.html) widefield microscope
 
-The reason is that the stage have different coordinate systems (see section [Calculation](#calculation)).  
+The reason is that the stages have different coordinate systems (see section [Calculation](#calculation)).  
 
 If you would like to adapt the App to cover your microscopes, check the sections [How to adapt the App](#how-to-adapt-the-app), [How to contribute](#how-to-contribute) and [License](#license).
 
@@ -137,13 +137,13 @@ There are two ways to get the App:
 # Operating instructions
 
 ## Side bar
+First, choose the field and decimal separators for the CSV file(s) containing the image metadata.  
 
 ><p align="center" width="100%">
 >    <img src="screenshots/app_sidebar.png"><br>
 >    <i>Sidebar.</i>
 ></p>
 
-First, choose the field and decimal separators for the CSV file(s) containing the image metadata.   
 *Field separator* refers to the symbol used to separate values (usually comma, semi-colon, tab or space), while the *decimal separator* is the symbol used to mark decimals (usually comma or period).  
 If you are unsure, simply open a file with a text editor and check which symbols are used. Alternatively, you can try out after importing file(s) as the files will be reprocessed interactively if you change the separators.  
 Using wrong separators will throw an error in the main panel.  
@@ -177,7 +177,7 @@ The app extracts the following metadata from the CSV file(s):
 
 ><p align="center" width="100%">
 >    <img src="screenshots/app_output.png"><br>
->    <i>Main panel output of the descriptive statistics of T and H over time for the selected period.</i>
+>    <i>Main panel output with the marker coordinates and distances.</i>
 ></p>
 
 **Click on the buttons below the table to download it to XLSX or ODS.** This is the only way to save the output (see section [Saving](#saving)). 
@@ -193,16 +193,16 @@ This is how the stage coordinates are oriented in each microscope:
 >    <i>Orientation of stage coordinates for each microscope.</i>
 ></p>
 
-The calculation of the distances is different between the instruments and follows these formulas:
-- EVO 25  
+The calculation of the distances is therefore different between the instruments and follows these formulas:
+- EVO 25:  
 $X dist_{1-2} = X_{marker1} - X_{marker2}$  
 $Y dist_{1-2} = Y_{marker2} - X_{marker1}$  
 
-- Smartzoom 5  
+- Smartzoom 5:  
 $X dist_{1-2} = X_{marker1} - X_{marker2}$  
 $Y dist_{1-2} = Y_{marker1} - X_{marker2}$  
 
-- AxioImager.Z2 Vario  
+- AxioImager.Z2 Vario:  
 $X dist_{1-2} = X_{marker2} - X_{marker1}$  
 $Y dist_{1-2} = Y_{marker2} - X_{marker1}$  
 

@@ -24,7 +24,7 @@ library(writexl)
 ui <- fluidPage(
 
   # 2.1. Application title
-  titlePanel("Calculate marker distances to define sample holders in Zeiss' ZENconnect software"),
+  titlePanel("Calculate marker distances to define sample holders in Zeiss' ZEN Connect software"),
 
   sidebarLayout(
 
@@ -32,7 +32,6 @@ ui <- fluidPage(
     sidebarPanel(
 
       # Define settings of file(s)
-      # uiOutput() is necessary to allow updating for the error message if both separators are identical
       h5(HTML("<b>Choose the settings of your file(s)</b>")),
       h5("If you are unsure, the easiest is to open a file with a text editor and check."),
       splitLayout(cellWidths = c("50%", "50%"),
@@ -42,20 +41,20 @@ ui <- fluidPage(
 
       # Show message if both separators are identical
       # uiOutput() is necessary to allow updating from the input
+      # (to check if the separators are identical and throw a warning)
       uiOutput("Separators"),
 
       # Upload file(s)
       fileInput("InputFiles", "Choose CSV file(s) of metadata exported from CZI files",
                 multiple = TRUE, accept = c(".csv")),
 
-      # Separator
+      # Separator line
       hr(style = "border-top: 1px solid #000000;"),
 
       # LEIZA logo
       img(src = "Leiza_Logo_Deskriptor_CMYK_rot_LEIZA.png", height = 150),
 
-      # Credit
-      # Separator
+      # Separator line
       hr(style = "border-top: 1px solid #000000;"),
 
       # GitHub
@@ -78,6 +77,7 @@ ui <- fluidPage(
     ),
 
     # 2.3. Main panel
+    # tableOutput() and downloadButton()s
     mainPanel(
       fluidRow(
         h2("Overview of marker coordinates and distances"),
@@ -100,7 +100,7 @@ ui <- fluidPage(
 server <- function(input, output) {
 
   # 3.1 Define settings of file(s)
-  # Field separator
+  # Field separator input with radio buttons
   output$FieldSeparator <- renderUI({
     radioButtons("fileSep", "Field separator",
                  choiceNames = c("semi-colon (;)", "comma (,)", "tab (⇥)", "space ( )"),
@@ -108,7 +108,7 @@ server <- function(input, output) {
                  selected = ",")
   })
 
-  # Decimal separator
+  # Decimal separator input with radio buttons
   output$DecSeparator <- renderUI({
     radioButtons("fileDec", "Decimal separator",
                  choiceNames = c("period (.)", "comma (,)"),
@@ -126,7 +126,7 @@ server <- function(input, output) {
   # Use reactive() to use input file
   metadata <- reactive({
 
-    # Ensure that CSV file(s) has been uploaded before proceeding
+    # Ensure that CSV file(s) has (have) been uploaded before proceeding
     req(input$InputFiles)
 
     # create output data.frame
@@ -200,19 +200,19 @@ server <- function(input, output) {
                                                            `Dist2-3_X_mm` = (Marker2_X_µm - Marker3_X_µm) / 1000,
                                                            `Dist2-3_Y_mm` = (Marker2_Y_µm - Marker3_Y_µm) / 1000)
 
-    # return metadata
+    # return output
     return(df_out)
   })
 
 
-  # 3.3 Render table
+  # 3.3 Render table, with 3 digits for numbers
   output$TableMarkers <- renderTable({
     metadata()
   }, digits = 3)
 
 
   # 3.4 Define what happens when clicking on the download buttons
-  # 3.4.1. Selected TH data to ODS
+  # 3.4.1. Metadata table to ODS
   output$downloadODS <- downloadHandler(
 
     # Create file name for file to be downloaded
@@ -226,7 +226,7 @@ server <- function(input, output) {
     }
   )
 
-  # 3.4.2. Selected TH data to XLSX
+  # 3.4.2. Metadata table to XLSX
   output$downloadXLSX <- downloadHandler(
     filename = function() {
       paste0("Markers-diff_", Sys.Date(), ".xlsx")
@@ -248,5 +248,6 @@ server <- function(input, output) {
 
 # Run the application
 shinyApp(ui = ui, server = server)
+
 
 # END OF CODE #
