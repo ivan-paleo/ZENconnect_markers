@@ -1,16 +1,12 @@
 
 <!-- TOC ignore:true -->
-
 # ZENconnect_markers
 
 <!-- TOC ignore:true -->
-
 ## Table of content
 
 <!-- TOC -->
 
-- [ZENconnect_markers](#zenconnect_markers)
-    - [Table of content](#table-of-content)
 - [Purpose](#purpose)
     - [Correlative imaging](#correlative-imaging)
     - [Workflow](#workflow)
