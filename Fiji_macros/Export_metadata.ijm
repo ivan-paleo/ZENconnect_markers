@@ -13,5 +13,13 @@ run("Bio-Formats Importer", "open=path autoscale color_mode=Default display_meta
 // CAUTION: it will overwrite any file with the same name
 saveAs("Text", dir + "/" + name + ".csv");
 
+// Close windows
+run("Close");
+
+// Show completion message
+Dialog.create("Done!");
+Dialog.addMessage("Processing finished!");
+Dialog.show();
+
 
 // END OF MACRO

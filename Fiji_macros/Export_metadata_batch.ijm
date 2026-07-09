@@ -29,5 +29,10 @@ for (i = 0; i < list.length; i++) {
 	}
 }
 
+// Show completion message
+Dialog.create("Done!");
+Dialog.addMessage("Processing finished!");
+Dialog.show();
+
 
 // END OF MACRO

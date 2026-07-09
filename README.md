@@ -53,10 +53,7 @@ In order to overlay S&F calibrated images in the [ZEN Connect module](https://ww
 The process works in 3 steps:  
 1. Extract metadata from CZI files into CSV files:  
 This part is done in [ImageJ2/Fiji](https://imagej.net/software/fiji/). For more info on ImageJ/Fiji, see [https://github.com/ivan-paleo/publish-micro-image/blob/main/How-tos/ImageJ2-Fiji.md](https://github.com/ivan-paleo/publish-micro-image/blob/main/How-tos/ImageJ2-Fiji.md).  
-Macros for extracting metadata from a single file or from multiple files in batch are available in the folder [`Fiji_macros`](/Fiji_macros/) of this repository.  
-To run them, in Fiji, go to `Plugins > Macros > Run...` and select the macro file you want to run. 
-Select an image file (in CZI format) or a folder with CZI images.  
-Using the [Bio-Formats Importer](https://imagej.net/formats/bio-formats), a CSV file of the original metadata for each CZI image with the same name as the CZI image (except for the extension) is exported in the same folder. Note that it will overwrite any existing CSV file with the same name (without warning).
+Macros for extracting metadata from a single file or from multiple files in batch are available in the folder [`Fiji_macros`](/Fiji_macros/) of this repository. For instructions, see file [Instructions_macros.md](/Fiji_macros/Instructions_macros.md) in this folder.   
 
 2. Extract marker coordinates from the CSV files of step 1, and calculate marker distances:  
 This part is done with the Shiny App. Instructions are given in the section [How to use the App](#how-to-use-the-app).
