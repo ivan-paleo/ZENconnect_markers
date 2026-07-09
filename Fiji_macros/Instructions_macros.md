@@ -28,7 +28,7 @@ To run them, in Fiji, go to `Plugins > Macros > Run...` and select the macro fil
 
 ><p align="center" width="100%">
 >    <img src="../screenshots/macros_run.png"><br>
->    <i>Open the App from within RStudio.</i>
+>    <i>Run a macro in ImageJ/Fiji.</i>
 ></p>
 
 Select an image file (in CZI format) if you want to run the macro for single images ([Export_metadata.ijm](/Export_metadata.ijm)).  
@@ -41,6 +41,6 @@ At the end of the processing, a message will indicate the completion of the proc
 
 ><p align="center" width="100%">
 >    <img src="../screenshots/macros_finished.png"><br>
->    <i>Open the App from within RStudio.</i>
+>    <i>Processing is finished.</i>
 ></p>
 
