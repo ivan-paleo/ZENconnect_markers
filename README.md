@@ -12,7 +12,7 @@
     - [Workflow](#workflow)
     - [Instruments covered](#instruments-covered)
 - [How to use the App](#how-to-use-the-app)
-    - [On the LEIZA server TO ADJUST](#on-the-leiza-server-to-adjust)
+    - [On the LEIZA server](#on-the-leiza-server)
     - [Locally with RStudio](#locally-with-rstudio)
         - [Pre-requisites](#pre-requisites)
         - [Download the repository](#download-the-repository)
@@ -78,8 +78,8 @@ If you would like to adapt the App to cover your microscopes, check the sections
 
 # How to use the App
 
-## On the LEIZA server (TO ADJUST)
-**The easiest is to run the App on the LEIZA server:** [https://tools.leiza.de/xxx](https://tools.leiza.de/xxx)
+## On the LEIZA server
+**The easiest is to run the App on the LEIZA server:** [https://tools.leiza.de/ZENconnect_markers/](https://tools.leiza.de/ZENconnect_markers/)
 
 
 ## Locally with RStudio
