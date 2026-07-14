@@ -68,7 +68,7 @@ ui <- fluidPage(
       # Version number / date - ADJUST WITH NEW VERSION / DATE
       # Credits
       splitLayout(cellWidths = c("50%", "50%"),
-                  h5("v1.0 (2026-07-13)"),
+                  h5("v1.0 (2026-07-14)"),
                   h5("By Ivan Calandra")
       ),
 
